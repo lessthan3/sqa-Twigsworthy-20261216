@@ -21,7 +21,6 @@ export class CheckOutCart {
     salesTax: Locator;
     totalDue: Locator;
   };
-  readonly stripeCard: StripeCard;
 
   constructor(page: Page) {
     this.page = page;
@@ -35,7 +34,6 @@ export class CheckOutCart {
     this.completePurchaseButton = ids.completePurchaseButton;
     this.userInfoInputIds = ids.userInfoInputIds;
     this.costSummaryIds = ids.costSummaryIds;
-    this.stripeCard = new StripeCard(page);
   }
 
   //Action functions
@@ -62,6 +60,10 @@ export class CheckOutCart {
 
     async fillZipCodeField(zipCode: string) {
     await this.userInfoInputIds.zipCodeInput.fill(zipCode);
+  }
+
+  async completePurchase() {
+    await this.completePurchaseButton.click();
   }
 
   //Assert functions

@@ -1,7 +1,7 @@
 import type { Page } from 'patchright/test';
 
 export const testIds = (page: Page) => ({
-    getAccessButton: page.getByRole('button', { name: 'Get Access' }),
+  getAccessButton: page.getByRole('button', { name: 'Get Access' }),
   videoInCart: page
     .locator('div')
     .filter({ hasText: /^androidpauses\.mp4androidpauses\.mp4$/ })
@@ -37,5 +37,25 @@ export const testIds = (page: Page) => ({
       .locator('iframe[name="__privateStripeFrame2197"]')
       .contentFrame()
       .getByRole('textbox', { name: 'Security code' }),
+    invalidCardNumberError: page
+      .locator('iframe[name="__privateStripeFrame1356"]')
+      .contentFrame()
+      .getByText('Your card number is invalid.'),
+    incompleteCardNumberError: page
+      .locator('iframe[name="__privateStripeFrame1356"]')
+      .contentFrame()
+      .getByText('Your card number is incomplete.'),
+    expiredCardError: page
+      .locator('iframe[name="__privateStripeFrame1356"]')
+      .contentFrame()
+      .getByText('Your card has expired.'),
+    incompleteExpiryError: page
+      .locator('iframe[name="__privateStripeFrame1356"]')
+      .contentFrame()
+      .getByText('Your expiration date is incomplete.'),
+    incompleteCvcError: page
+      .locator('iframe[name="__privateStripeFrame1356"]')
+      .contentFrame()
+      .getByText('Your security code is incomplete.')
   },
 });
