@@ -61,7 +61,7 @@ const barbaraPaxicoAccounts: TestEnvironment['accounts'] = {
 export const environments = {
   /** Default (and only) profile: barbara-paxico on the dev CDN. */
   dev: {
-    baseUrl: 'https://dev.web.maestro.io/barbara-paxico',
+    baseUrl: 'https://dev.web.maestro.io/barbara-paxico/v/6a036b749a999d97198446a9',
     siteId: '6018a870f23c26002e185161',
     siteSlug: 'barbara-paxico',
     accounts: barbaraPaxicoAccounts,
