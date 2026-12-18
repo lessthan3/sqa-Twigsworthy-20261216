@@ -19,6 +19,8 @@ import { StripeCard } from '../../../src/pages/StripeCard';
 import { AuthModal } from '../../../src/pages/AuthModal';
 import { env } from '../../../src/utils/env';
 
+// Note that for this test to complete, you must create a new account without any entitlements, then add the 
+// username/password to .env.local, as the purchase step will break for a user that already has that entitlement
 test('Verify credit card validation ', async ({ page }) => {
   const checkoutCart = new CheckOutCart(page);
   const stripeCard = new StripeCard(page);
@@ -58,13 +60,6 @@ test('Verify credit card validation ', async ({ page }) => {
   await stripeCard.fillAll('1234 5678 9012 3456', '01/28', '123');
   await checkoutCart.completePurchase();
   await stripeCard.assertInvalidCardNumberErrorVisible();
-
-  //Verify errors displayed after filling incomplete card details
-  // await stripeCard.fillAll('1234', '01', '12');
-  // await checkoutCart.completePurchase();
-  // await stripeCard.assertIncompleteCardNumberErrorVisible();
-  // await stripeCard.assertIncompleteExpiryCardErrorVisible();
-  // await stripeCard.assertIncompleteCardSecurityCodeErrorVisible();
 
   await stripeCard.fillCardNumber('4242 4242 4242 4242');
   await checkoutCart.completePurchase();
