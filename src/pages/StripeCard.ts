@@ -28,20 +28,30 @@ export class StripeCard {
 
   // Actions
   async fillAll(cardNumber: string, cardExpiry: string, cardSecurityCode: string) {
+    await this.cardNumberInput.click();
     await this.cardNumberInput.fill(cardNumber);
+    await this.cardExpiryInput.click();
+    await this.cardExpiryInput.clear();
     await this.cardExpiryInput.fill(cardExpiry);
+    await this.cardSecurityCodeInput.click();
+    await this.cardSecurityCodeInput.clear();
     await this.cardSecurityCodeInput.fill(cardSecurityCode);
   }
 
   async fillCardNumber(cardNumber: string) {
+    await this.cardNumberInput.click();
     await this.cardNumberInput.fill(cardNumber);
   }
 
   async fillCardExpiry(cardExpiry: string) {
+    await this.cardExpiryInput.click();
+    await this.cardExpiryInput.clear();
     await this.cardExpiryInput.fill(cardExpiry);
   }
 
   async fillCardSecurityCode(cardSecurityCode: string) {
+    await this.cardSecurityCodeInput.click();
+    await this.cardSecurityCodeInput.clear();
     await this.cardSecurityCodeInput.fill(cardSecurityCode);
   }
 

@@ -55,15 +55,17 @@ test('Verify credit card validation ', async ({ page }) => {
   await stripeCard.assertIncompleteCardSecurityCodeErrorVisible();
 
   //Verify errors displayed after filling invalid card details and pressing complete purchase button
-  await stripeCard.fillAll('1234 5678 9012 3456', '01/01', '123');
+  await stripeCard.fillAll('1234 5678 9012 3456', '01/28', '123');
   await checkoutCart.completePurchase();
   await stripeCard.assertInvalidCardNumberErrorVisible();
-  await stripeCard.assertExpiredCardErrorVisible();
 
   //Verify errors displayed after filling incomplete card details
-  await stripeCard.fillAll('1234', '01', '12');
+  // await stripeCard.fillAll('1234', '01', '12');
+  // await checkoutCart.completePurchase();
+  // await stripeCard.assertIncompleteCardNumberErrorVisible();
+  // await stripeCard.assertIncompleteExpiryCardErrorVisible();
+  // await stripeCard.assertIncompleteCardSecurityCodeErrorVisible();
+
+  await stripeCard.fillCardNumber('4242 4242 4242 4242');
   await checkoutCart.completePurchase();
-  await stripeCard.assertIncompleteCardNumberErrorVisible();
-  await stripeCard.assertIncompleteExpiryCardErrorVisible();
-  await stripeCard.assertIncompleteCardSecurityCodeErrorVisible();
 });

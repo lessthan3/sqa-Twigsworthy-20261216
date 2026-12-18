@@ -12,7 +12,9 @@ export class CheckOutCart {
   readonly userInfoInputIds: {
     cardNameInput: Locator;
     cardCountryInput: Locator;
+    cardCountryOption: (country: string) => Locator;
     cardStateInput: Locator;
+    cardStateOption: (state: string) => Locator;
     zipCodeInput: Locator;
   };
   readonly costSummaryIds: {
@@ -39,8 +41,8 @@ export class CheckOutCart {
   //Action functions
   async fillAllUserInfo(cardName: string, cardCountry: string, cardState: string, zipCode: string) {
     await this.userInfoInputIds.cardNameInput.fill(cardName);
-    await this.userInfoInputIds.cardCountryInput.selectOption(cardCountry);
-    await this.userInfoInputIds.cardStateInput.selectOption(cardState);
+    await this.fillCountryField(cardCountry);
+    await this.fillStateField(cardState);
     await this.userInfoInputIds.zipCodeInput.fill(zipCode);
   }
 
@@ -49,13 +51,17 @@ export class CheckOutCart {
   }
 
   async fillCountryField(cardCountry: string) {
-    await this.userInfoInputIds.cardCountryInput.fill(cardCountry);
-    await this.userInfoInputIds.cardCountryInput.selectOption(cardCountry);
+    await this.userInfoInputIds.cardCountryInput.click();
+    const countryOption = this.userInfoInputIds.cardCountryOption(cardCountry);
+    await countryOption.waitFor({ state: 'visible' });
+    await countryOption.click();
   }
 
   async fillStateField(cardState: string) {
-    await this.userInfoInputIds.cardStateInput.fill(cardState);
-    await this.userInfoInputIds.cardStateInput.selectOption(cardState);
+    await this.userInfoInputIds.cardStateInput.click();
+    const stateOption = this.userInfoInputIds.cardStateOption(cardState);
+    await stateOption.waitFor({ state: 'visible' });
+    await stateOption.click();
   }
 
     async fillZipCodeField(zipCode: string) {
@@ -63,6 +69,8 @@ export class CheckOutCart {
   }
 
   async completePurchase() {
+    await expect(this.completePurchaseButton).toBeVisible();
+    await expect(this.completePurchaseButton).toBeEnabled();
     await this.completePurchaseButton.click();
   }
 
@@ -73,14 +81,12 @@ export class CheckOutCart {
   }
   
   async assertCountryFieldValue(expectedValue: string) {
-    const actualValue = await this.userInfoInputIds.cardCountryInput.inputValue();
-    expect(actualValue).toBe(expectedValue);
+    await expect(this.userInfoInputIds.cardCountryInput).toHaveValue(expectedValue);
   }
 
-    async assertStateFieldValue(expectedValue: string) { 
-        const actualValue = await this.userInfoInputIds.cardStateInput.inputValue();
-        expect(actualValue).toBe(expectedValue);
-    }
+  async assertStateFieldValue(expectedValue: string) {
+    await expect(this.userInfoInputIds.cardStateInput).toHaveValue(expectedValue);
+  }
 
     async assertZipCodeFieldValue(expectedValue: string) {
         const actualValue = await this.userInfoInputIds.zipCodeInput.inputValue();
